@@ -102,8 +102,13 @@ class BlobPlayer {
   }
 
   draw(colHex) {
+    // glow effect
+    drawingContext.shadowBlur = 60;
+    drawingContext.shadowColor = "white";
+
     fill(color(colHex));
     noStroke();
+
     beginShape();
     for (let i = 0; i < this.points; i++) {
       const a = (i / this.points) * TAU;

@@ -54,6 +54,16 @@ function draw() {
   // --- game state ---
   player.update(level);
 
+  // symbol detection
+  for (const sym of level.symbols) {
+    if (!sym.found) {
+      const d = dist(player.x, player.y, sym.x, sym.y);
+      if (d < player.r + 6) {
+        sym.found = true;
+      }
+    }
+  }
+
   // Fall death → respawn
   if (player.y - player.r > level.deathY) {
     loadLevel(levelIndex);
